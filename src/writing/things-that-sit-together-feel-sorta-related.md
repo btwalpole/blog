@@ -1,6 +1,6 @@
 ---
-title: Things that sit together feel related
-description: Before anyone reads a label, they have already read the gaps. Why spacing does so much of the explaining.
+title: Things that sit together feel sorta related
+description: Before anyone reads a label, they have already read the gaps. Why spacing does so much of the explaining. Wow.
 date: 2026-12-28
 readTime: a two minute read
 ---

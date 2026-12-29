@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+---
+{% from "partials/picture.njk" import picture %}
+<article class="post">
+  <header class="post-header">
+    <h1 class="title">{{ title }}</h1>
+    <p><time datetime="{{ page.date | isoDate }}">{{ page.date | fullDate }}</time>{% if readTime %}, {{ readTime }}{% endif %}</p>
+  </header>
+  {{ picture(image, imageAlt, "Your image", "post-image") }}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+{# The next older post; the oldest one loops round to the newest. #}
+{% set next = collections.post | getPreviousCollectionItem or (collections.post | last) %}
+<nav class="read-next" aria-label="More posts">
+  <p>Read next</p>
+  <a href="{{ next.url }}">{{ next.data.title }}</a>
+</nav>

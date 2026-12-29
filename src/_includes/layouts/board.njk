@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+---
+{% from "partials/picture.njk" import picture %}
+<header class="board-header">
+  <a class="back-link" href="/inspiration/">All boards</a>
+  <h1 class="title">{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+</header>
+<div class="pieces">
+  {% for column in columns %}
+  <div class="pieces-column">
+    {% for piece in column %}
+    {% if piece.type == "photo" %}
+    <figure class="piece-photo">
+      <div style="aspect-ratio: {{ piece.ratio }}">{{ picture(piece.src, piece.alt, "Your photo", "piece") }}</div>
+      {% if piece.credit %}
+      <figcaption>{% if piece.creditUrl %}<a href="{{ piece.creditUrl }}">{{ piece.credit }}</a>{% else %}{{ piece.credit }}{% endif %}</figcaption>
+      {% endif %}
+    </figure>
+    {% elif piece.type == "note" %}
+    <p class="piece piece-note">{{ piece.text }}</p>
+    {% elif piece.type == "palette" %}
+    <div class="piece piece-palette" role="img" aria-label="{{ piece.label }}">
+      {% for colour in piece.colours %}<div style="background: {{ colour }}"></div>{% endfor %}
+    </div>
+    {% elif piece.type == "type" %}
+    <div class="piece piece-type"><span class="specimen">{{ piece.specimen }}</span><span>{{ piece.text }}</span></div>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>

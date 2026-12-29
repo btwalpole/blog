@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Inspiration
+description: Collections of things that are nice.
+---
+{% from "partials/picture.njk" import picture %}
+<header class="intro intro-boards">
+  <h1>Things worth keeping</h1>
+  <p class="lead">{{ description }}</p>
+</header>
+<section class="boards" aria-label="Boards">
+  {% for board in collections.boards %}
+  {% set cover = board.data.cover %}
+  <a class="board" href="{{ board.url }}">
+    <div class="cover cover-{{ cover.layout }}">
+      {{ picture(cover.photos[0], "", "Photo") }}
+      <div class="cover-tile" style="background: {{ cover.colour }}" aria-hidden="true">{% if cover.photos[2] %}<img src="{{ cover.photos[2] }}" alt="">{% else %}{{ cover.letter }}{% endif %}</div>
+      {{ picture(cover.photos[1], "", "Photo") }}
+    </div>
+    <div>
+      <h2>{{ board.data.title }}</h2>
+      <p>{{ board.data.columns | pieceCount }} pieces</p>
+    </div>
+  </a>
+  {% endfor %}
+</section>

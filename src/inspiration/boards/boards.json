@@ -1,0 +1,1 @@
+{ "layout": "layouts/board.njk", "tags": "board", "section": "inspiration", "permalink": "/inspiration/{{ page.fileSlug }}/" }

@@ -1,0 +1,8 @@
+{# aria-current is "page" on the section's own page and "true" on pages inside it. #}
+<header class="site-header">
+  <a class="site-name" href="/">{{ site.name }}</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% elif section == "writing" %} aria-current="true"{% endif %}>Writing</a>
+    <a href="/inspiration/"{% if page.url == "/inspiration/" %} aria-current="page"{% elif section == "inspiration" %} aria-current="true"{% endif %}>Inspiration</a>
+  </nav>
+</header>

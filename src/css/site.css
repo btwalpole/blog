@@ -1,0 +1,588 @@
+:root {
+  /* Colours */
+  --oat: #f4eee4; /* page background */
+  --paper: #fcf9f3; /* cards */
+  --bark: #3b2f27; /* headings and body text */
+  --moss: #55623f; /* links, hover and focus */
+  --driftwood: #66574b; /* quiet text */
+  --linen: #dccfbc; /* lines */
+  --sand: #e7dccb; /* behind images */
+  --lichen: #7e8768; /* underlines, boards */
+  --walnut: #5e4a3b; /* boards */
+  --field-line: #947f69;
+
+  /* Type */
+  --serif: "Hedvig Letters Serif", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --small: 16px;
+
+  --radius: 14px;
+  --measure: 660px;
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--oat);
+  color: var(--bark);
+  font: 18px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--moss);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.wrapper {
+  --gutter: clamp(20px, 5vw, 40px);
+  max-width: calc(1120px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Post and board titles */
+.title {
+  font-size: clamp(36px, 4.6vw, 54px);
+  line-height: 1.14;
+}
+
+.lead {
+  max-width: 540px;
+  font-size: 20px;
+  color: var(--driftwood);
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 28px 0;
+}
+
+.site-name,
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-name {
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+  font-weight: 500;
+}
+
+.site-nav [aria-current] {
+  text-decoration: underline 2px var(--lichen);
+  text-underline-offset: 8px;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 32px 0 48px;
+  border-top: 1px solid var(--linen);
+  font-size: var(--small);
+  color: var(--driftwood);
+}
+
+.site-footer a,
+.back-link {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Pictures: fill whatever box they are in */
+
+.picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sand);
+  font-size: var(--small);
+  color: var(--driftwood);
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Page intros */
+
+.intro {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.intro-home {
+  max-width: 800px;
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.intro-home h1 {
+  text-wrap: balance;
+}
+
+.intro-boards {
+  max-width: 720px;
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.intro-boards .lead {
+  max-width: 520px;
+}
+
+.intro .lead {
+  margin-top: 22px;
+}
+
+/* Post cards and board covers share a hover: the title's underline fades in */
+
+.card h2,
+.board h2 {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s;
+}
+
+.card:hover h2,
+.board:hover h2 {
+  text-decoration-color: var(--moss);
+}
+
+.card:focus-visible,
+.board:focus-visible {
+  border-radius: var(--radius);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 0 0 88px;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.card-image {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.card-image .picture {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.card-text {
+  flex: 2 1 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 28px clamp(24px, 3.4vw, 44px) 32px;
+}
+
+.card h2 {
+  font-size: 30px;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.card p,
+.card time {
+  color: var(--driftwood);
+}
+
+.card time {
+  font-size: var(--small);
+  font-weight: 500;
+}
+
+/* Post */
+
+.post {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.post-header {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 56px) 0 44px;
+}
+
+.post-header h1 {
+  text-wrap: balance;
+}
+
+.post-header p {
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--driftwood);
+}
+
+.post-image {
+  height: auto;
+  aspect-ratio: 14 / 5;
+  border-radius: var(--radius);
+}
+
+.prose {
+  padding-top: 52px;
+}
+
+.prose > * {
+  max-width: var(--measure);
+  margin: 24px auto 0;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > h2 {
+  margin-top: 44px;
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.prose a {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.read-next {
+  max-width: var(--measure);
+  margin: 72px auto 88px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linen);
+}
+
+.read-next p {
+  font-size: var(--small);
+  line-height: 1.7;
+  color: var(--driftwood);
+}
+
+.read-next a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.3;
+  text-decoration: underline 1px var(--lichen);
+  text-underline-offset: 6px;
+}
+
+/* Demos inside posts */
+
+.prose > .demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 860px;
+  margin-block: 44px;
+}
+
+.demo figcaption {
+  font-size: var(--small);
+  line-height: 1.5;
+  color: var(--driftwood);
+}
+
+.demo-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: var(--small);
+  line-height: 1.4;
+}
+
+.demo-panel p {
+  font-weight: 600;
+}
+
+.demo-panel input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.demo-panel input:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.demo-even {
+  gap: 22px;
+}
+
+.demo-grouped {
+  gap: 32px;
+}
+
+.demo-grouped p {
+  margin-bottom: -10px;
+}
+
+.demo-grouped div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Inspiration: all boards */
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 48px 32px;
+  padding-bottom: 96px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.board h2 {
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.board p {
+  margin-top: 6px;
+  font-size: var(--small);
+  color: var(--driftwood);
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.cover-photo-top {
+  grid-template-rows: 190px 130px;
+}
+
+.cover-photo-bottom {
+  grid-template-rows: 130px 190px;
+}
+
+.cover-photo-side {
+  grid-template-rows: 160px 160px;
+}
+
+.cover-photo-top > :first-child,
+.cover-photo-bottom > :last-child {
+  grid-column: span 2;
+}
+
+.cover-photo-side > :first-child {
+  grid-row: span 2;
+}
+
+.cover-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--oat);
+  font: 76px/1 var(--serif);
+}
+
+/* Shown whole, on the tile's colour, so logos and lettering aren't cropped */
+.cover-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Inspiration: one board */
+
+.board-header {
+  max-width: 720px;
+  padding: clamp(32px, 4vw, 48px) 0 44px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--small);
+}
+
+.board-header h1 {
+  margin-top: 8px;
+}
+
+.board-header .lead {
+  margin-top: 18px;
+}
+
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 96px;
+}
+
+.pieces-column {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.piece {
+  border-radius: var(--radius);
+}
+
+.piece-photo figcaption {
+  margin-top: 8px;
+  font-size: var(--small);
+  line-height: 1.5;
+  color: var(--driftwood);
+}
+
+.piece-photo a {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.piece-note {
+  padding: 34px 32px;
+  background: var(--paper);
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.35;
+}
+
+.piece-palette {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 120px;
+  overflow: hidden;
+}
+
+.piece-type {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 30px 32px;
+  background: var(--walnut);
+  color: var(--oat);
+  font-size: var(--small);
+}
+
+.specimen {
+  font-family: var(--serif);
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card h2,
+  .board h2 {
+    transition: none;
+  }
+}

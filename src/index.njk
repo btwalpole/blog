@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Writing
+description: I’m learning UX design and writing things down.
+---
+{% from "partials/picture.njk" import picture %}
+<header class="intro intro-home">
+  <h1>Notes on things.</h1>
+  <p class="lead">{{ description }}</p>
+</header>
+<ol class="cards" role="list" aria-label="Posts, newest first">
+  {% for post in collections.post | reverse %}
+  <li>
+    <a class="card" href="{{ post.url }}">
+      <div class="card-image">{{ picture(post.data.image, "", "Your image") }}</div>
+      <div class="card-text">
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | dayMonth }}</time>
+        <h2>{{ post.data.title }}</h2>
+        <p>{{ post.data.description }}</p>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,4 @@
+{# An image filling its box, or a labelled sand-coloured slot until there is one. #}
+{% macro picture(src, alt, label, class) %}
+<div class="picture {{ class }}">{% if src %}<img src="{{ src }}" alt="{{ alt }}">{% else %}{{ label }}{% endif %}</div>
+{% endmacro %}
